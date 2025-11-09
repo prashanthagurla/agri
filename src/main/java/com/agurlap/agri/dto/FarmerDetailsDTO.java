@@ -1,5 +1,7 @@
 package com.agurlap.agri.dto;
 
+import org.springframework.web.multipart.MultipartFile;
+
 import java.time.LocalDate;
 
 public class FarmerDetailsDTO {
@@ -9,6 +11,8 @@ public class FarmerDetailsDTO {
     private String educationLevel;
     private String occupation;
     private String maritalStatus;
+    private String aadhaar;
+    private AddressDTO addressDTO;
 
     public FarmerDetailsDTO() {
     }

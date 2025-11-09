@@ -18,7 +18,17 @@ public enum StatusEnum {
     IF("Invalid Format"),
     EVS("Email verified successfully"),
     EVU("Email verification unsuccessful"),
-    OTPEXEEDED("OTP'S EXCEEDED");
+    OTPEXEEDED("OTP'S EXCEEDED"),
+    EMSS("Emails sent successfully "),
+    EMSU("Emails sent unsuccessful"),
+    FAILURE("Failed"),
+    SAFD("Successfully Added Farmer Data"),
+    FAFD("Failed Adding Farmer Data"),
+    SUCCESS("Success"),
+    FAILED("Failed");
+
+
+
 
 
 

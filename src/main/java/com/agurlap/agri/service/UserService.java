@@ -1,6 +1,7 @@
 package com.agurlap.agri.service;
 
 import com.agurlap.agri.dto.ResponseDTO;
+import com.agurlap.agri.enums.RoleEnum;
 import com.agurlap.agri.enums.StatusEnum;
 import com.agurlap.agri.exceptions.APIException;
 import com.agurlap.agri.model.UserMasterModel;
@@ -38,10 +39,10 @@ public class UserService {
             Optional<UserMasterModel> user = userMasterRepository.findByContact(contact);
             if (user.isPresent()){
                 log.info("OTP generated for Reset Password");
-                isOtpSent = emailService.sendEmail(contact,"Otp for Reset Password",otp);
+                isOtpSent = emailService.sendEmail(contact,"Otp for Reset Password",otp,null);
             }else {
                 log.info("OTP for email verification");
-                isOtpSent = emailService.sendEmail(contact,"OTP for email verification",otp);
+                isOtpSent = emailService.sendEmail(contact,"OTP for email verification",otp,null);
             }
 
         }else if (Pattern.matches("^(\\\\+91[-\\\\s]?)?[0]?(91)?[6-9]\\\\d{9}$",contact)){
@@ -85,10 +86,10 @@ public class UserService {
                 UserMasterModel newUser = new UserMasterModel();
                 newUser.setContact(contact);
                 newUser.setCreatedAt(LocalDateTime.now());
+                newUser.setRole(RoleEnum.FARMER);
                 userMasterRepository.save(newUser);
                 msg = "OTP verified successfully. You can now set your password.";
                 log.info("New user saved: {}",newUser.getContact());
-
             }
 
             return ResponseDTO.success(StatusEnum.OTPVS,msg);

@@ -1,5 +1,6 @@
 package com.agurlap.agri.model;
 
+import com.agurlap.agri.enums.FarmerTypeEnum;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 
@@ -13,10 +14,24 @@ public class MasterFarmerModel {
     private String id;
 
     @NotNull
-    private String name;
+    private String farmerName;
 
     @NotNull
     private LocalDate dateOfBirth;
+
+    private String alternatePhoneNumber;
+
+    private FarmerTypeEnum farmerType;
+
+    private String gender;
+
+    private String aadhaarNumber;
+
+    private String password;
+
+    private String email;
+
+    private String acresOfLand;
 
 
 
@@ -43,18 +58,26 @@ public class MasterFarmerModel {
         }
     }
 
-    public MasterFarmerModel(String id, String name, LocalDate dateOfBirth, String contactNumber, FarmerDetailsModel farmerDetails, List<FarmerLandDetailsModel> landDetails, AddressModel farmerAddress, List<CropDetailsModel> cropDetails) {
+    public MasterFarmerModel() {
+
+    }
+
+    public MasterFarmerModel(String id, String name, LocalDate dateOfBirth, String alternatePhoneNumber, FarmerTypeEnum farmerType, String gender, String aadhaarNumber, String password, String email, String acresOfLand, String contactNumber, FarmerDetailsModel farmerDetails, List<FarmerLandDetailsModel> landDetails, AddressModel farmerAddress, List<CropDetailsModel> cropDetails) {
         this.id = id;
-        this.name = name;
+        this.farmerName = name;
         this.dateOfBirth = dateOfBirth;
+        this.alternatePhoneNumber = alternatePhoneNumber;
+        this.farmerType = farmerType;
+        this.gender = gender;
+        this.aadhaarNumber = aadhaarNumber;
+        this.password = password;
+        this.email = email;
+        this.acresOfLand = acresOfLand;
         this.contactNumber = contactNumber;
         this.farmerDetails = farmerDetails;
         this.landDetails = landDetails;
         this.farmerAddress = farmerAddress;
         this.cropDetails = cropDetails;
-    }
-
-    public MasterFarmerModel() {
     }
 
     public String getId() {
@@ -65,12 +88,12 @@ public class MasterFarmerModel {
         this.id = id;
     }
 
-    public String getName() {
-        return name;
+    public String getFarmerName() {
+        return farmerName;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setFarmerName(String farmerName) {
+        this.farmerName = farmerName;
     }
 
     public LocalDate getDateOfBirth() {
@@ -79,6 +102,62 @@ public class MasterFarmerModel {
 
     public void setDateOfBirth(LocalDate dateOfBirth) {
         this.dateOfBirth = dateOfBirth;
+    }
+
+    public String getAlternatePhoneNumber() {
+        return alternatePhoneNumber;
+    }
+
+    public void setAlternatePhoneNumber(String alternatePhoneNumber) {
+        this.alternatePhoneNumber = alternatePhoneNumber;
+    }
+
+    public FarmerTypeEnum getFarmerType() {
+        return farmerType;
+    }
+
+    public void setFarmerType(FarmerTypeEnum farmerType) {
+        this.farmerType = farmerType;
+    }
+
+    public String getGender() {
+        return gender;
+    }
+
+    public void setGender(String gender) {
+        this.gender = gender;
+    }
+
+    public String getAadhaarNumber() {
+        return aadhaarNumber;
+    }
+
+    public void setAadhaarNumber(String aadhaarNumber) {
+        this.aadhaarNumber = aadhaarNumber;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getAcresOfLand() {
+        return acresOfLand;
+    }
+
+    public void setAcresOfLand(String acresOfLand) {
+        this.acresOfLand = acresOfLand;
     }
 
     public String getContactNumber() {
