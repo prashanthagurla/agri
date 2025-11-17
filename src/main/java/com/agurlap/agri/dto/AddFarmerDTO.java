@@ -2,32 +2,38 @@ package com.agurlap.agri.dto;
 
 
 
-import com.agurlap.agri.enums.FarmerTypeEnum;
+import com.agurlap.agri.enums.*;
+import jakarta.validation.constraints.NotBlank;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 public class AddFarmerDTO {
     private String farmerId;
+
+    @NotBlank(message = "Farmer name is required")
     private String farmerName;
+
+    @NotBlank(message = "Phone number is required")
     private String phoneNumber;
     private String alternatePhoneNumber;
     private FarmerTypeEnum farmerType;
-    private String gender;
+    private GenderTypeEnum gender;
     private String aadhaarNumber;
+
+    @NotBlank(message = "Password is required")
     private String password;
     private LocalDate dateOfBirth;
     private String email;
     private String acresOfLand;
-    private FarmerDetailsDTO farmerDetails;
-    private String educationLevel;
-    private String maritalStatus;
+    private EducationLevelEnum educationLevel;
+    private MaritalStatusEnum maritalStatus;
+    private AddressTypeEnum addressType;
     private AddressDTO addressDTO;
 
     public AddFarmerDTO() {
     }
 
-    public AddFarmerDTO(String farmerId, String farmerName, String phoneNumber, String alternatePhoneNumber, FarmerTypeEnum farmerType, String gender, String aadhaarNumber, String password, LocalDate dateOfBirth, String email, String acresOfLand, FarmerDetailsDTO farmerDetails, String educationLevel, String maritalStatus, AddressDTO addressDTO) {
+    public AddFarmerDTO(String farmerId, String farmerName, String phoneNumber, String alternatePhoneNumber, FarmerTypeEnum farmerType, GenderTypeEnum gender, String aadhaarNumber, String password, LocalDate dateOfBirth, String email, String acresOfLand, EducationLevelEnum educationLevel, MaritalStatusEnum maritalStatus, AddressTypeEnum addressType, AddressDTO addressDTO) {
         this.farmerId = farmerId;
         this.farmerName = farmerName;
         this.phoneNumber = phoneNumber;
@@ -39,9 +45,9 @@ public class AddFarmerDTO {
         this.dateOfBirth = dateOfBirth;
         this.email = email;
         this.acresOfLand = acresOfLand;
-        this.farmerDetails = farmerDetails;
         this.educationLevel = educationLevel;
         this.maritalStatus = maritalStatus;
+        this.addressType = addressType;
         this.addressDTO = addressDTO;
     }
 
@@ -85,11 +91,11 @@ public class AddFarmerDTO {
         this.farmerType = farmerType;
     }
 
-    public String getGender() {
+    public GenderTypeEnum getGender() {
         return gender;
     }
 
-    public void setGender(String gender) {
+    public void setGender(GenderTypeEnum gender) {
         this.gender = gender;
     }
 
@@ -133,28 +139,28 @@ public class AddFarmerDTO {
         this.acresOfLand = acresOfLand;
     }
 
-    public FarmerDetailsDTO getFarmerDetails() {
-        return farmerDetails;
-    }
-
-    public void setFarmerDetails(FarmerDetailsDTO farmerDetails) {
-        this.farmerDetails = farmerDetails;
-    }
-
-    public String getEducationLevel() {
+    public EducationLevelEnum getEducationLevel() {
         return educationLevel;
     }
 
-    public void setEducationLevel(String educationLevel) {
+    public void setEducationLevel(EducationLevelEnum educationLevel) {
         this.educationLevel = educationLevel;
     }
 
-    public String getMaritalStatus() {
+    public MaritalStatusEnum getMaritalStatus() {
         return maritalStatus;
     }
 
-    public void setMaritalStatus(String maritalStatus) {
+    public void setMaritalStatus(MaritalStatusEnum maritalStatus) {
         this.maritalStatus = maritalStatus;
+    }
+
+    public AddressTypeEnum getAddressType() {
+        return addressType;
+    }
+
+    public void setAddressType(AddressTypeEnum addressType) {
+        this.addressType = addressType;
     }
 
     public AddressDTO getAddressDTO() {

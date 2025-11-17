@@ -1,4 +1,6 @@
 package com.agurlap.agri.enums;
 
-public class GenderTypeEnum {
+public enum GenderTypeEnum {
+    MALE,FEMALE,TRANSGENDER;
+
 }

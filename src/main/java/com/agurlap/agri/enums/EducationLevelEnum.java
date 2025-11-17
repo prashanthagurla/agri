@@ -1,4 +1,5 @@
 package com.agurlap.agri.enums;
 
-public class EducationLevelEnum {
+public enum EducationLevelEnum {
+    EDUCATED,UNEDUCATED;
 }

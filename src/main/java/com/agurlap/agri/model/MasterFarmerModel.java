@@ -1,6 +1,9 @@
 package com.agurlap.agri.model;
 
+import com.agurlap.agri.enums.EducationLevelEnum;
 import com.agurlap.agri.enums.FarmerTypeEnum;
+import com.agurlap.agri.enums.GenderTypeEnum;
+import com.agurlap.agri.enums.MaritalStatusEnum;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 
@@ -21,9 +24,11 @@ public class MasterFarmerModel {
 
     private String alternatePhoneNumber;
 
+    @Enumerated(EnumType.STRING)
     private FarmerTypeEnum farmerType;
 
-    private String gender;
+    @Enumerated(EnumType.STRING)
+    private GenderTypeEnum gender;
 
     private String aadhaarNumber;
 
@@ -32,6 +37,12 @@ public class MasterFarmerModel {
     private String email;
 
     private String acresOfLand;
+
+    @Enumerated(EnumType.STRING)
+    private EducationLevelEnum educationLevel;
+
+    @Enumerated(EnumType.STRING)
+    private MaritalStatusEnum maritalStatus;
 
 
 
@@ -62,9 +73,9 @@ public class MasterFarmerModel {
 
     }
 
-    public MasterFarmerModel(String id, String name, LocalDate dateOfBirth, String alternatePhoneNumber, FarmerTypeEnum farmerType, String gender, String aadhaarNumber, String password, String email, String acresOfLand, String contactNumber, FarmerDetailsModel farmerDetails, List<FarmerLandDetailsModel> landDetails, AddressModel farmerAddress, List<CropDetailsModel> cropDetails) {
+    public MasterFarmerModel(String id, String farmerName, LocalDate dateOfBirth, String alternatePhoneNumber, FarmerTypeEnum farmerType, GenderTypeEnum gender, String aadhaarNumber, String password, String email, String acresOfLand, EducationLevelEnum educationLevel, MaritalStatusEnum maritalStatus, String contactNumber, FarmerDetailsModel farmerDetails, List<FarmerLandDetailsModel> landDetails, AddressModel farmerAddress, List<CropDetailsModel> cropDetails) {
         this.id = id;
-        this.farmerName = name;
+        this.farmerName = farmerName;
         this.dateOfBirth = dateOfBirth;
         this.alternatePhoneNumber = alternatePhoneNumber;
         this.farmerType = farmerType;
@@ -73,6 +84,8 @@ public class MasterFarmerModel {
         this.password = password;
         this.email = email;
         this.acresOfLand = acresOfLand;
+        this.educationLevel = educationLevel;
+        this.maritalStatus = maritalStatus;
         this.contactNumber = contactNumber;
         this.farmerDetails = farmerDetails;
         this.landDetails = landDetails;
@@ -120,11 +133,11 @@ public class MasterFarmerModel {
         this.farmerType = farmerType;
     }
 
-    public String getGender() {
+    public GenderTypeEnum getGender() {
         return gender;
     }
 
-    public void setGender(String gender) {
+    public void setGender(GenderTypeEnum gender) {
         this.gender = gender;
     }
 
@@ -158,6 +171,22 @@ public class MasterFarmerModel {
 
     public void setAcresOfLand(String acresOfLand) {
         this.acresOfLand = acresOfLand;
+    }
+
+    public EducationLevelEnum getEducationLevel() {
+        return educationLevel;
+    }
+
+    public void setEducationLevel(EducationLevelEnum educationLevel) {
+        this.educationLevel = educationLevel;
+    }
+
+    public MaritalStatusEnum getMaritalStatus() {
+        return maritalStatus;
+    }
+
+    public void setMaritalStatus(MaritalStatusEnum maritalStatus) {
+        this.maritalStatus = maritalStatus;
     }
 
     public String getContactNumber() {

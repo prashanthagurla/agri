@@ -1,6 +1,9 @@
 package com.agurlap.agri.dto;
 
+import com.agurlap.agri.enums.AddressTypeEnum;
+
 public class AddressDTO {
+    private AddressTypeEnum addressType;
     private String village;
     private String mandal;
     private String district;
@@ -10,12 +13,21 @@ public class AddressDTO {
     public AddressDTO() {
     }
 
-    public AddressDTO(String village, String mandal, String district, String state, String pinCode) {
+    public AddressDTO(AddressTypeEnum addressType, String village, String mandal, String district, String state, String pinCode) {
+        this.addressType = addressType;
         this.village = village;
         this.mandal = mandal;
         this.district = district;
         this.state = state;
         this.pinCode = pinCode;
+    }
+
+    public AddressTypeEnum getAddressType() {
+        return addressType;
+    }
+
+    public void setAddressType(AddressTypeEnum addressType) {
+        this.addressType = addressType;
     }
 
     public String getVillage() {
